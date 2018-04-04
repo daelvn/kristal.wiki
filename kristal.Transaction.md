@@ -37,8 +37,7 @@ agent:make (from, to, 100)
 ```
 #### `agent:wrap (ws_data data, function handler)` -> `function() handler(...) end`
 This wraps a handler to get easier data and store the transaction.
-#### `agent:socketConnect (Account own, function agent:wrap, Table* handler)`
-> Note: The table must be a TransactionHandler, as it includes a `__call` metamethod.
+#### `agent:socketConnect (Account own, function agent:wrap, function handler)`
 Connects to the Krist API Websocket and starts the transaction handling. *Should* be asynchronous.
 #### `agent:sort (string on, string filter, string by, string inner_by)` -> `table sorted`
 Lets you sort any of the involved transactions tables. `filter` and `by` accept `from-address`, `to-address`, `id` and `amount` as values. `inner_by` only supports `id` and `address`.
@@ -66,7 +65,7 @@ handler:on ("donate-to-lem@dv.kst", function(Transaction,Metadata)
 end)
 
 -- Start listening to the Websocket
-agent:socketConnect (dv_kst, agent:wrap, handler)
+agent:socketConnect (dv_kst, agent:wrap, handler.run)
 
 -- Tell Kristal to start executing
 Kristal.go ()

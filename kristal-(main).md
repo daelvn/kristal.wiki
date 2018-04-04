@@ -1,0 +1,2 @@
+# `kristal`
+The main file includes an only function, which links back to `kristal.core.krist`. That function is `Kristal.go ()`, and it is necessary for Jua to start listening. It is recommended to be put at the end of any file that uses Kristal.

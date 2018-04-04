@@ -4,7 +4,7 @@ Locate the `kristal` folder in your system. It should usually be in your working
 ```lua
 local Kristal = require "kristal"
 ```
-## `object Account`
+## `class Account`
 ### Creating a new `Account`
 The constructor accepts a set of parameters of which most are optional except for `address`. There are parameters that depend on others. Below is a list of the most common groups of parameters.
 #### Account information

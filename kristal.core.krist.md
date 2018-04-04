@@ -20,9 +20,9 @@ Defaults to "ws://".
 Performs a synchronous GET request to the API, `at` is the route ("/transactions/latest") and `ft` is a table that contains the replacements, so if your route is `/addresses/:address` and `ft` is `{address="khugepoopy"}`, it will become `/addresses/khugepoopy`.
 ### `api:POST {at,ft,params}` -> JSON Response
 Performs a synchronous POST request to the API, works similarly to `api:GET`, but the `params` table argument are the parameters for the request.
-### `api:PUT {at,ft,params} -> JSON Response
+### `api:PUT {at,ft,params}` -> JSON Response
 Clone of `api:POST`, but it uses `X-HTTP-Method-Override` to simulate a `PUT` request.
-### `api:DELETE {at,ft,params} -> JSON Response
+### `api:DELETE {at,ft,params}` -> JSON Response
 Clone of `api:POST`, but it uses `X-HTTP-Method-Override` to simulate a `DELETE` request.
 ### `api:socketConnect`
 Under no circumstance you should use this method, it is preferrable that you use the `socketConnect` function in `kristal.Transaction.Agent`, as it is an improved wrapper. 
